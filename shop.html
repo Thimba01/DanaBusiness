@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dana Business - Shop With Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow">
+    <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="index.html" class="text-2xl font-bold text-blue-600">Dana Business</a>
+      <!-- Hamburger menu (mobile only) -->
+      <div class="md:hidden">
+        <button id="hamburger-menu" class="text-gray-700 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+      <!-- Desktop Navigation -->
+      <div class="space-x-6 hidden md:flex">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="services.html" class="text-blue-600 font-semibold">Services</a>
+        <a href="hardware.html" class="hover:text-blue-600">Hardware</a>
+        <a href="contact.html" class="hover:text-blue-600">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4 space-y-2">
+      <a href="index.html" class="block hover:text-blue-600">Home</a>
+      <a href="services.html" class="block hover:text-blue-600">Services</a>
+      <a href="shop.html" class="block text-blue-600 font-semibold">Shop</a>
+      <a href="about.html" class="block hover:text-blue-600">About</a>
+      <a href="contact.html" class="block hover:text-blue-600">Contact</a>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="bg-blue-600 text-white py-20 text-center">
+    <h1 class="text-4xl font-bold">Our Services</h1>
+    <p class="mt-4 text-lg">Technology solutions designed to power your business growth</p>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="py-16 container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <!-- POS Systems -->
+    <a href="pos.html" class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition block">
+      <img src="https://img.icons8.com/ios-filled/100/000000/pos-terminal.png" class="w-20 mx-auto mb-4" alt="POS Icon">
+      <h3 class="text-xl font-bold text-center">POS Systems</h3>
+      <p class="mt-4 text-gray-600 text-center">Fast, reliable POS solutions tailored for retail, restaurants, and more — streamline sales, inventory, and reporting.</p>
+    </a>
+
+    <!-- Website Development -->
+    <a href="websites.html" class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition block">
+      <img src="https://img.icons8.com/external-flatart-icons-outline-flatarticons/96/000000/external-website-seo-flatart-icons-outline-flatarticons.png" class="w-20 mx-auto mb-4" alt="Web Icon">
+      <h3 class="text-xl font-bold text-center">Website Development</h3>
+      <p class="mt-4 text-gray-600 text-center">Professional, mobile-friendly websites that showcase your brand and drive customers to your business.</p>
+    </a>
+
+    <!-- Computer Hardware -->
+    <a href="hardware.html" class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition block">
+      <img src="https://img.icons8.com/ios-filled/100/000000/computer.png" class="w-20 mx-auto mb-4" alt="Hardware Icon">
+      <h3 class="text-xl font-bold text-center">Computer Hardware</h3>
+      <p class="mt-4 text-gray-600 text-center">Top-quality computers, printers, and accessories at competitive prices — delivered to your doorstep.</p>
+    </a>
+
+    <!-- Security Systems -->
+    <a href="security.html" class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition block">
+      <img src="https://img.icons8.com/ios-filled/100/000000/security-checked.png" class="w-20 mx-auto mb-4" alt="Security Icon">
+      <h3 class="text-xl font-bold text-center">Security Systems</h3>
+      <p class="mt-4 text-gray-600 text-center">Advanced security solutions including CCTV, alarms, and monitoring systems for your business.</p>
+    </a>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-6">Why Choose Dana Business?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white rounded-xl shadow">
+          <h3 class="text-xl font-semibold">Affordable Solutions</h3>
+          <p class="mt-4 text-gray-600">We provide high-quality tech solutions at prices that fit your budget.</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow">
+          <h3 class="text-xl font-semibold">Expert Support</h3>
+          <p class="mt-4 text-gray-600">Our team is available to guide you through setup, training, and after-sales support.</p>
+        </div>
+        <div class="p-6 bg-white rounded-xl shadow">
+          <h3 class="text-xl font-semibold">Trusted by Businesses</h3>
+          <p class="mt-4 text-gray-600">From startups to established enterprises, we’ve helped businesses thrive with our technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-20 container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">What Our Clients Say</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="p-6 bg-white rounded-xl shadow">
+        <p class="text-gray-600">"Dana Business set up our POS system in just one day — now our sales are faster and inventory is always accurate!"</p>
+        <h4 class="mt-4 font-semibold">– Sarah, Retail Shop Owner</h4>
+      </div>
+      <div class="p-6 bg-white rounded-xl shadow">
+        <p class="text-gray-600">"They built us a professional website that doubled our online inquiries within weeks. Highly recommended!"</p>
+        <h4 class="mt-4 font-semibold">– James, Logistics Company</h4>
+      </div>
+      <div class="p-6 bg-white rounded-xl shadow">
+        <p class="text-gray-600">"We bought all our office laptops from Dana Business. Best pricing and excellent delivery service!"</p>
+        <h4 class="mt-4 font-semibold">– Amina, Consultancy Firm</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h2>
+      <div class="space-y-6 max-w-3xl mx-auto">
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="font-semibold">How long does it take to set up a POS system?</h3>
+          <p class="text-gray-600 mt-2">Most POS installations take less than 24 hours depending on your business needs.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="font-semibold">Do you provide training?</h3>
+          <p class="text-gray-600 mt-2">Yes, we provide hands-on training for your staff to ensure smooth operations.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow">
+          <h3 class="font-semibold">What payment methods do you accept?</h3>
+          <p class="text-gray-600 mt-2">We accept M-Pesa, bank transfers, and credit cards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-600 text-white py-6 text-center">
+    <p>&copy; 2025 Dana Business. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript for Hamburger Menu Toggle -->
+  <script>
+    const hamburgerMenu = document.getElementById('hamburger-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburgerMenu.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

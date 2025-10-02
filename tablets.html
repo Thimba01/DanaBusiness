@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tablets | Dana Business</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+      <div class="container mx-auto flex justify-between items-center py-4 px-6">
+        <a href="index.html" class="text-2xl font-bold tracking-wide">Dana Business</a>
+        <ul class="hidden md:flex space-x-8 font-medium">
+          <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+          <li><a href="services.html" class="hover:text-yellow-400">Services</a></li>
+          <li><a href="hardware.html" class="hover:text-yellow-400 text-yellow-400">Hardware</a></li>
+          <li><a href="accessories.html" class="hover:text-yellow-400">Accessories</a></li>
+          <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Tablets</h1>
+      <p class="text-lg md:text-xl">Premium tablets from Apple, Samsung, Lenovo, and more</p>
+    </section>
+
+    <!-- Tablet Products Section -->
+    <main class="container mx-auto py-16 px-6">
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Apple iPad -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <h2 class="text-xl font-semibold mb-2">Apple iPad</h2>
+          <p class="text-gray-600 mb-4">High-performance tablet for work and entertainment</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 80,000</p>
+          <button onclick="addToCart('Apple iPad', 80000)" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Samsung Galaxy Tab -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <h2 class="text-xl font-semibold mb-2">Samsung Galaxy Tab</h2>
+          <p class="text-gray-600 mb-4">Versatile Android tablet with vibrant display</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 60,000</p>
+          <button onclick="addToCart('Samsung Galaxy Tab', 60000)" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Lenovo Tab -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <h2 class="text-xl font-semibold mb-2">Lenovo Tab</h2>
+          <p class="text-gray-600 mb-4">Affordable tablet with excellent battery life</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 40,000</p>
+          <button onclick="addToCart('Lenovo Tab', 40000)" class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Cart -->
+    <div id="floating-cart" class="fixed right-4 top-1/4 bg-white shadow-lg rounded-xl w-72 p-4 z-50">
+      <h2 class="text-lg font-bold mb-2">Cart</h2>
+      <div id="cart-items-float" class="mb-2 max-h-64 overflow-y-auto"></div>
+      <p class="font-semibold text-gray-700">Total: KSh <span id="cart-total-float">0</span></p>
+      <div class="mt-2 flex justify-between space-x-2">
+        <button onclick="clearCart()" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm flex-1">
+          Clear Cart
+        </button>
+        <button onclick="window.location.href='checkout.html'" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-500 text-sm flex-1">
+          Checkout
+        </button>
+        <button onclick="window.location.href='services.html'" class="bg-gray-600 text-white px-3 py-1 rounded hover:bg-gray-500 text-sm flex-1">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white text-center py-4 mt-auto">
+      <p>&copy; 2025 Dana Business. All rights reserved.</p>
+    </footer>
+
+    <!-- Script -->
+    <script>
+      let cart = JSON.parse(localStorage.getItem("danaCart")) || [];
+
+      // Add item to cart
+      function addToCart(productName, productPrice) {
+        const existingItem = cart.find((item) => item.product === productName);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ product: productName, price: productPrice, quantity: 1 });
+        }
+        localStorage.setItem("danaCart", JSON.stringify(cart)); // Store cart in localStorage
+        renderCart(); // Re-render the cart
+      }
+
+      // Clear the cart
+      function clearCart() {
+        if (confirm("Are you sure you want to clear the cart?")) {
+          cart = [];
+          localStorage.removeItem("danaCart"); // Clear the localStorage
+          renderCart(); // Re-render the cart
+        }
+      }
+
+      // Render the cart (display items and calculate total)
+      function renderCart() {
+        const cartItemsFloat = document.getElementById("cart-items-float");
+        const cartTotalFloat = document.getElementById("cart-total-float");
+        cartItemsFloat.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+          cartItemsFloat.innerHTML = '<p class="text-gray-600 text-sm">Cart is empty.</p>';
+          cartTotalFloat.textContent = "0"; // Set total to 0 if cart is empty
+          return;
+        }
+
+        // Loop through each cart item and display it
+        cart.forEach((item) => {
+          const subtotal = item.price * item.quantity;
+          total += subtotal;
+          const divFloat = document.createElement("div");
+          divFloat.className = "flex justify-between text-sm mb-1";
+          divFloat.innerHTML = `
+            <span>${item.product} x ${item.quantity}</span>
+            <span>KSh ${subtotal.toLocaleString()}</span>
+          `;
+          cartItemsFloat.appendChild(divFloat);
+        });
+
+        // Set the total price in the floating cart
+        cartTotalFloat.textContent = total.toLocaleString();
+        localStorage.setItem("danaCart", JSON.stringify(cart)); // Store updated cart in localStorage
+      }
+
+      // Initialize the cart when the page loads
+      window.onload = function() {
+        renderCart();
+      };
+    </script>
+  </body>
+</html>

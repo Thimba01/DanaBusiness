@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dana Business - Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-800">
+    <!-- Navbar -->
+    <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <a href="index.html" class="text-2xl font-bold text-blue-600"
+            >Dana Business</a
+          >
+
+          <!-- Desktop Menu -->
+          <nav class="hidden md:flex space-x-6">
+            <a href="index.html" class="hover:text-blue-600">Home</a>
+            <a href="services.html" class="text-blue-600 font-semibold"
+              >Services</a
+            >
+            <a href="shop.html" class="hover:text-blue-600">Shop</a>
+            <a href="hardware.html" class="hover:text-blue-600">Hardware</a>
+            <a href="about.html" class="hover:text-blue-600">About</a>
+            <a href="contact.html" class="hover:text-blue-600">Contact</a>
+          </nav>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="menu-btn"
+            class="md:hidden text-gray-700 focus:outline-none"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white shadow-md absolute w-full left-0 top-16"
+      >
+        <a href="index.html" class="block px-4 py-2 hover:bg-gray-100">Home</a>
+        <a
+          href="services.html"
+          class="block px-4 py-2 bg-gray-100 font-semibold text-blue-600"
+          >Services</a
+        >
+        <a href="shop.html" class="block px-4 py-2 hover:bg-gray-100">Shop</a>
+        <a href="about.html" class="block px-4 py-2 hover:bg-gray-100">About</a>
+        <a href="contact.html" class="block px-4 py-2 hover:bg-gray-100"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="pt-24 pb-12 bg-blue-600 text-white text-center">
+      <h1 class="text-4xl font-bold">Our Services</h1>
+      <p class="mt-2 text-lg">Expert solutions tailored for your business</p>
+    </section>
+
+    <!-- Services Grid -->
+    <section
+      class="max-w-7xl mx-auto px-6 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">💻</div>
+        <h3 class="text-xl font-bold mb-2">POS Systems</h3>
+        <p>
+          Reliable, easy-to-use POS solutions to manage sales and inventory
+          seamlessly.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">🌐</div>
+        <h3 class="text-xl font-bold mb-2">Website Development</h3>
+        <p>
+          Custom websites designed to represent your brand and engage customers
+          online.
+        </p>
+      </div>
+      
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">⚙️</div>
+        <h3 class="text-xl font-bold mb-2">IT Support</h3>
+        <p>
+          Professional IT support services to keep your systems running
+          smoothly.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">📊</div>
+        <h3 class="text-xl font-bold mb-2">Business Analytics</h3>
+        <p>
+          Transform data into insights with our business intelligence services.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">🔒</div>
+        <h3 class="text-xl font-bold mb-2">Cybersecurity</h3>
+        <p>
+          Protect your business with tailored cybersecurity solutions and
+          monitoring.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
+        <div class="text-blue-600 text-4xl mb-4">📱</div>
+        <h3 class="text-xl font-bold mb-2">Mobile Apps</h3>
+        <p>Reach your customers on the go with custom mobile applications.</p>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="bg-gray-100 py-12">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-4">Why Choose Dana Business?</h2>
+        <p class="text-lg mb-6">
+          We combine technology, creativity, and strategy to help your business
+          thrive in the digital world.
+        </p>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="bg-white p-6 rounded shadow">✔️ Experienced Team</li>
+          <li class="bg-white p-6 rounded shadow">✔️ Affordable Pricing</li>
+          <li class="bg-white p-6 rounded shadow">✔️ Reliable Support</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white shadow-inner mt-12">
+      <div
+        class="max-w-7xl mx-auto px-6 py-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <div>
+          <h4 class="font-bold text-lg mb-2">Dana Business</h4>
+          <p>Your trusted partner for business solutions.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-2">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-blue-600">Home</a></li>
+            <li>
+              <a href="services.html" class="hover:text-blue-600">Services</a>
+            </li>
+            <li><a href="shop.html" class="hover:text-blue-600">Shop</a></li>
+            <li>
+              <a href="contact.html" class="hover:text-blue-600">Contact</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-2">Contact</h4>
+          <p>Email: info@danabusiness.com</p>
+          <p>Phone: +254 700 000 000</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-lg mb-2">Follow Us</h4>
+          <p>🌐 Social Media Links</p>
+        </div>
+      </div>
+      <div class="text-center py-4 border-t">
+        © 2025 Dana Business. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Script for Mobile Menu -->
+    <script>
+      document.getElementById("menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barcode Scanners | Dana Business</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-blue-900 text-white shadow-lg">
+      <div class="container mx-auto flex justify-between items-center py-4 px-6">
+        <a href="index.html" class="text-2xl font-bold tracking-wide">Dana Business</a>
+        <ul class="hidden md:flex space-x-8 font-medium">
+          <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+          <li><a href="services.html" class="hover:text-yellow-400">Services</a></li>
+          <li><a href="hardware.html" class="hover:text-yellow-400 text-yellow-400">Hardware</a></li>
+          <li><a href="accessories.html" class="hover:text-yellow-400">Accessories</a></li>
+          <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Barcode Scanners</h1>
+      <p class="text-lg md:text-xl">Efficient scanners for POS, warehouses, and retail inventory</p>
+    </section>
+
+    <!-- Product Section -->
+    <main class="container mx-auto py-16 px-6">
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Handheld Scanner -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <img src="images/handheld-scanner.jpg" alt="Handheld Scanner" class="mb-4 mx-auto rounded" />
+          <h2 class="text-xl font-semibold mb-2">Handheld Scanner</h2>
+          <p class="text-gray-600 mb-4">Fast scanning for retail and POS systems</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 4,500</p>
+          <button
+            onclick="addToCart('Handheld Scanner', 4500)"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+          <!-- Barcode Printer -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <img src="images/barcodeprinter.jpg" alt="Wireless Scanner" class="mb-4 mx-auto rounded" />
+          <h2 class="text-xl font-semibold mb-2">Barcode Printer</h2>
+          <p class="text-gray-600 mb-4">Bluetooth-enabled scanner for mobile POS</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 15,000</p>
+          <button
+            onclick="addToCart('Wireless Scanner', 15,000)"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Wireless Scanner -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <img src="images/wireless-scanner.jpg" alt="Wireless Scanner" class="mb-4 mx-auto rounded" />
+          <h2 class="text-xl font-semibold mb-2">Wireless Scanner</h2>
+          <p class="text-gray-600 mb-4">Bluetooth-enabled scanner for mobile POS</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 6,000</p>
+          <button
+            onclick="addToCart('Wireless Scanner', 6000)"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <!-- Desktop Scanner -->
+        <div class="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl transition">
+          <img src="images/desktop-scanner.jpg" alt="Desktop Scanner" class="mb-4 mx-auto rounded" />
+          <h2 class="text-xl font-semibold mb-2">Desktop Scanner</h2>
+          <p class="text-gray-600 mb-4">High-accuracy scanner for inventory and logistics</p>
+          <p class="text-blue-700 font-bold mb-4">KSh 5,200</p>
+          <button
+            onclick="addToCart('Desktop Scanner', 5200)"
+            class="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Cart -->
+    <div id="floating-cart" class="fixed right-4 top-1/4 bg-white shadow-lg rounded-xl w-80 p-4 z-50" style="display: none">
+      <h2 class="text-lg font-bold mb-2">Cart</h2>
+      <div id="cart-items-float" class="mb-2 max-h-64 overflow-y-auto divide-y divide-gray-200"></div>
+      <p class="font-semibold text-gray-700 mt-2">
+        Total: KSh <span id="cart-total-float">0</span>
+      </p>
+      <div class="mt-2 flex justify-between space-x-2">
+        <button onclick="clearCart()" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm flex-1">
+          Clear Cart
+        </button>
+        <button onclick="window.location.href='checkout.html'" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-500 text-sm flex-1">
+          Checkout
+        </button>
+        <button onclick="window.location.href='services.html'" class="bg-gray-600 text-white px-3 py-1 rounded hover:bg-gray-500 text-sm flex-1">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white text-center py-4 mt-auto">
+      <p>&copy; 2025 Dana Business. All rights reserved.</p>
+    </footer>
+
+    <!-- Script -->
+    <script>
+      let cart = JSON.parse(localStorage.getItem("danaCart")) || [];
+
+      function addToCart(productName, productPrice) {
+        const existingItem = cart.find((item) => item.product === productName);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ product: productName, price: productPrice, quantity: 1 });
+        }
+        saveAndRenderCart();
+      }
+
+      function clearCart() {
+        if (confirm("Are you sure you want to clear the cart?")) {
+          cart = [];
+          localStorage.removeItem("danaCart");
+          renderCart();
+        }
+      }
+
+      function changeQuantity(productName, delta) {
+        const item = cart.find((item) => item.product === productName);
+        if (!item) return;
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter((i) => i.product !== productName);
+        }
+        saveAndRenderCart();
+      }
+
+      function saveAndRenderCart() {
+        localStorage.setItem("danaCart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function renderCart() {
+        const cartDiv = document.getElementById("floating-cart");
+        const cartItemsFloat = document.getElementById("cart-items-float");
+        const cartTotalFloat = document.getElementById("cart-total-float");
+
+        if (cart.length === 0) {
+          cartDiv.style.display = "none";
+          cartItemsFloat.innerHTML = "";
+          cartTotalFloat.textContent = "0";
+          return;
+        }
+
+        cartDiv.style.display = "block";
+        cartItemsFloat.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach((item) => {
+          const subtotal = item.price * item.quantity;
+          total += subtotal;
+
+          const divFloat = document.createElement("div");
+          divFloat.className = "flex justify-between items-center py-2 text-sm";
+
+          divFloat.innerHTML = `
+            <div class="font-medium">${item.product}</div>
+            <div class="flex items-center space-x-2">
+              <button onclick="changeQuantity('${item.product}', -1)" class="bg-red-500 text-white px-2 rounded hover:bg-red-600">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity('${item.product}', 1)" class="bg-green-500 text-white px-2 rounded hover:bg-green-600">+</button>
+              <span class="ml-4 font-semibold">KSh ${subtotal.toLocaleString()}</span>
+            </div>
+          `;
+
+          cartItemsFloat.appendChild(divFloat);
+        });
+
+        cartTotalFloat.textContent = total.toLocaleString();
+      }
+
+      renderCart();
+    </script>
+  </body>
+</html>

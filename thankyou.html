@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You | Dana Business</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-900 text-white shadow-lg">
+    <div class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="index.html" class="text-2xl font-bold tracking-wide">Dana Business</a>
+      <ul class="hidden md:flex space-x-8 font-medium">
+        <li><a href="index.html" class="hover:text-yellow-400">Home</a></li>
+        <li><a href="services.html" class="hover:text-yellow-400">Services</a></li>
+        <li><a href="hardware.html" class="hover:text-yellow-400">Hardware</a></li>
+        <li><a href="accessories.html" class="hover:text-yellow-400">Accessories</a></li>
+        <li><a href="contact.html" class="hover:text-yellow-400">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-16 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Thank You!</h1>
+    <p class="text-lg md:text-xl">Your order has been successfully placed.</p>
+  </section>
+
+  <!-- Order Details -->
+  <main class="container mx-auto py-16 px-6">
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-3xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-6">Order Summary</h2>
+
+      <table class="w-full mb-6 table-auto border border-gray-200 rounded">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="border px-4 py-2 text-left">Product</th>
+            <th class="border px-4 py-2 text-center">Price</th>
+            <th class="border px-4 py-2 text-center">Quantity</th>
+            <th class="border px-4 py-2 text-center">Total</th>
+            <th class="border px-4 py-2 text-center">Payment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border px-4 py-2" id="order-product">Product Name</td>
+            <td class="border px-4 py-2 text-center" id="order-price">$0</td>
+            <td class="border px-4 py-2 text-center" id="order-quantity">1</td>
+            <td class="border px-4 py-2 text-center" id="order-total">$0</td>
+            <td class="border px-4 py-2 text-center" id="order-payment">Payment</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="text-gray-700 mb-6">You will receive a confirmation message shortly. Thank you for choosing Dana Business!</p>
+
+      <a href="index.html" class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-600">Back to Home</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-center py-4 mt-auto">
+    <p>&copy; 2025 Dana Business. All rights reserved.</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    // Parse URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get('product') || 'Unknown Product';
+    const price = parseFloat(params.get('price')) || 0;
+    const quantity = parseInt(params.get('quantity')) || 1;
+    const total = parseFloat(params.get('total')) || price * quantity;
+    const payment = params.get('payment') || 'N/A';
+
+    // Fill table
+    document.getElementById('order-product').textContent = product;
+    document.getElementById('order-price').textContent = `$${price.toFixed(2)}`;
+    document.getElementById('order-quantity').textContent = quantity;
+    document.getElementById('order-total').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('order-payment').textContent = payment;
+  </script>
+</body>
+</html>

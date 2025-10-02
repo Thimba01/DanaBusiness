@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dana Business - Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://kit.fontawesome.com/a2e0e6ad53.js" crossorigin="anonymous"></script>
+
+  <!-- ✅ SEO Meta -->
+  <meta name="description" content="Contact Dana Business for POS solutions, website development, and computer hardware in Nairobi, Kenya.">
+  <meta name="keywords" content="POS solutions, website development, computer hardware, Nairobi, Kenya, Dana Business">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow">
+    <nav class="container mx-auto flex justify-between items-center py-4 px-6">
+      <a href="index.html" class="text-2xl font-bold text-blue-600">Dana Business</a>
+      <!-- Mobile Menu Button -->
+      <div class="lg:hidden">
+        <button id="menu-btn" class="text-blue-600" aria-label="Toggle menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+      <!-- Desktop Menu -->
+      <div class="hidden lg:flex space-x-6">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="services.html" class="hover:text-blue-600">Services</a>
+        <a href="shop.html" class="hover:text-blue-600">Shop</a>
+        <a href="about.html" class="hover:text-blue-600">About</a>
+        <a href="contact.html" class="hover:text-blue-600 font-semibold">Contact</a>
+        <!-- 🔹 Sign Up link -->
+        <a href="signup.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Sign Up</a>
+      </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white shadow-md">
+      <a href="index.html" class="block py-2 px-4 hover:bg-gray-200">Home</a>
+      <a href="services.html" class="block py-2 px-4 hover:bg-gray-200">Services</a>
+      <a href="shop.html" class="block py-2 px-4 hover:bg-gray-200">Shop</a>
+      <a href="about.html" class="block px-4 py-2 hover:bg-gray-100">About</a>
+      <a href="contact.html" class="block py-2 px-4 hover:bg-gray-200">Contact</a>
+      <a href="signup.html" class="block py-2 px-4 bg-blue-600 text-white hover:bg-blue-700">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Contact Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-6 lg:px-20">
+      <h2 class="text-3xl font-bold text-center text-blue-600 mb-12">Contact Us</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        
+        <!-- Contact Form -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+          <form id="contactForm" action="https://formspree.io/f/yourFormID" method="POST">
+            <div>
+              <label for="name" class="block text-sm font-semibold">Name</label>
+              <input type="text" id="name" name="name" required class="w-full mt-2 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div class="mt-4">
+              <label for="email" class="block text-sm font-semibold">Email</label>
+              <input type="email" id="email" name="email" required class="w-full mt-2 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            </div>
+            <div class="mt-4">
+              <label for="subject" class="block text-sm font-semibold">Subject</label>
+              <select id="subject" name="subject" required class="w-full mt-2 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <option value="">Select a subject</option>
+                <option value="POS">POS Solutions</option>
+                <option value="Website">Website Development</option>
+                <option value="Hardware">Computer Hardware</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="mt-4">
+              <label for="message" class="block text-sm font-semibold">Message</label>
+              <textarea id="message" name="message" rows="4" required class="w-full mt-2 px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+            </div>
+            
+            <!-- ✅ Honeypot (Spam Protection) -->
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <button type="submit" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition flex items-center justify-center">
+              <span id="btnText">Send Message</span>
+              <span id="spinner" class="hidden ml-2 w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            </button>
+          </form>
+          <!-- Signup link below form -->
+          <p class="mt-6 text-center text-sm">
+            Want to create an account? 
+            <a href="signup.html" class="text-blue-600 font-semibold hover:underline">Sign Up here</a>
+          </p>
+        </div>
+
+        <!-- Google Map & Info -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold mb-4">Our Location</h3>
+            <p class="mb-4">Come visit us at our office in Nairobi, Kenya.</p>
+          </div>
+          <iframe class="w-full h-64 rounded-lg mb-6" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.08378167828!2d36.8219463!3d-1.2920659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d8b7e99e09%3A0x96d35a7b6c4f47!2sNairobi%20City%20Center!5e0!3m2!1sen!2ske!4v1614068273890!5m2!1sen!2ske" allowfullscreen="" loading="lazy"></iframe>
+          <a href="https://wa.me/254700000000" target="_blank" class="flex items-center justify-center bg-green-500 text-white py-3 rounded-lg hover:bg-green-600 transition">
+            <i class="fab fa-whatsapp mr-2"></i> Chat with us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg">Message Sent Successfully!</div>
+
+  <!-- Script -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const contactForm = document.getElementById("contactForm");
+    const btnText = document.getElementById("btnText");
+    const spinner = document.getElementById("spinner");
+    const toast = document.getElementById("toast");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btnText.textContent = "Sending...";
+      spinner.classList.remove("hidden");
+
+      const formData = new FormData(contactForm);
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+
+        if (response.ok) {
+          // ✅ Redirect to index.html after success
+          window.location.href = "index.html";
+        } else {
+          alert("Something went wrong. Please try again.");
+        }
+      } catch (error) {
+        alert("Error sending message. Try again later.");
+      } finally {
+        btnText.textContent = "Send Message";
+        spinner.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
